@@ -9,7 +9,7 @@ lands on the 404 page, where the visitor tunes a dial. At exactly **40.4 MHz**
 the static clears and the night operator's final broadcast appears, pointing
 the way home.
 
-**Palette (our own, in the Haunted spirit):** `#12090c` Blackout cabinet, `#f1e6d6` Station
+**Palette:** `#12090c` Blackout cabinet, `#f1e6d6` Station
 lettering, `#ff5c61` Recording ink, `#9dff7a` Tuning phosphor.
 
 ## Stack
@@ -111,6 +111,6 @@ sound, and leave a guestbook note. The browser console must stay clean.
 - **All art and copy is original.** No third-party images, audio, fonts or
   libraries are used anywhere in the site. The static hum is generated in
   the browser with the Web Audio API; the "static" is pure CSS.
-- The brief's Haunted sample, "LUNAR RECOVERY DIAL", was not copied; Station
+- The brief's Haunted sample was not copied; Station
   Vesper, the operator Mara, and the final broadcast are invented for this
   entry.

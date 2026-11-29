@@ -40,7 +40,7 @@
   .rec{
     font-family:"Courier New", Courier, monospace; font-size:.78rem; letter-spacing:.18em;
     background:none; border:1px solid var(--ink); color:var(--ink);
-    border-radius:999px; padding:7px 12px; cursor:pointer;
+    border-radius:999px; padding:7px 12px; cursor:pointer; min-height:44px;
   }
   .rec .dot{
     display:inline-block; width:9px; height:9px; border-radius:50%;
@@ -51,7 +51,7 @@
   .sound{
     font-family:"Courier New", Courier, monospace; font-size:.78rem; letter-spacing:.12em;
     background:var(--panel); border:1px solid var(--line); color:var(--lettering);
-    border-radius:6px; padding:7px 12px; cursor:pointer;
+    border-radius:6px; padding:7px 12px; cursor:pointer; min-height:44px;
   }
   .sound[aria-pressed="true"]{border-color:var(--phosphor); color:var(--phosphor)}
   .rec-hint{font-size:.62rem; letter-spacing:.12em; color:var(--muted); margin-left:6px}
@@ -69,7 +69,8 @@
   .escape a, .escape button{
     font-family:"Courier New", Courier, monospace; font-size:.92rem; letter-spacing:.1em;
     text-transform:uppercase; text-decoration:none; cursor:pointer;
-    padding:12px 20px; border-radius:6px;
+    padding:12px 20px; border-radius:6px; min-height:44px;
+    display:inline-flex; align-items:center; justify-content:center;
   }
   .escape .home{background:var(--phosphor); color:#0d1503; border:2px solid var(--phosphor)}
   .escape .back{background:transparent; color:var(--lettering); border:2px solid var(--line)}
@@ -131,7 +132,7 @@
     display:block; margin-bottom:8px;
   }
   .tuner input[type="range"]{
-    width:100%; accent-color:var(--phosphor); height:34px; margin:0; cursor:pointer;
+    width:100%; accent-color:var(--phosphor); height:44px; margin:0; cursor:pointer;
     background:transparent;
   }
   .tuner .ticks{
@@ -142,7 +143,7 @@
   .fine button{
     font-family:"Courier New", Courier, monospace; font-size:.85rem; letter-spacing:.08em;
     background:#0a0507; color:var(--lettering); border:1px solid var(--line);
-    border-radius:6px; padding:9px 16px; cursor:pointer; flex:1; min-width:120px;
+    border-radius:6px; padding:9px 16px; cursor:pointer; flex:1; min-width:120px; min-height:44px;
   }
   .fine button:hover{border-color:var(--phosphor); color:var(--phosphor)}
   .hint{font-size:.88rem; color:var(--muted); margin:12px 0 0}
@@ -163,9 +164,9 @@
   .fragment blockquote{margin:0; font-style:italic; font-size:1.08rem}
   .fragment blockquote footer{margin-top:10px; font-style:normal; font-size:.88rem; color:var(--muted)}
   .fragment .home-cta{
-    display:inline-block; margin-top:16px; font-family:"Courier New", Courier, monospace;
+    display:inline-flex; align-items:center; margin-top:16px; font-family:"Courier New", Courier, monospace;
     font-size:.9rem; letter-spacing:.1em; text-transform:uppercase; text-decoration:none;
-    background:var(--phosphor); color:#0d1503; padding:11px 18px; border-radius:6px;
+    background:var(--phosphor); color:#0d1503; padding:11px 18px; border-radius:6px; min-height:44px;
   }
   /* ---------- secret ---------- */
   .secret{
@@ -197,7 +198,7 @@
   .guestbook button{
     font-family:"Courier New", Courier, monospace; font-size:.88rem; letter-spacing:.1em;
     text-transform:uppercase; background:var(--ink); color:#1a0505;
-    border:2px solid var(--ink); border-radius:6px; padding:10px 18px; cursor:pointer;
+    border:2px solid var(--ink); border-radius:6px; padding:10px 18px; cursor:pointer; min-height:44px;
   }
   .guestbook button:hover{background:transparent; color:var(--ink)}
   .guestbook ul{list-style:none; margin:18px 0 0; padding:0}
@@ -210,6 +211,9 @@
     font-size:.72rem; letter-spacing:.18em; color:var(--muted); margin-bottom:4px;
   }
   .guestbook .empty{color:var(--muted); font-style:italic; margin:14px 0 0}
+  .languages ul{list-style:none; margin:14px 0 0; padding:0}
+  .languages li{margin:0 0 12px; font-size:.95rem; line-height:1.5}
+  .languages li b{display:block; font-family:"Courier New", Courier, monospace; color:var(--phosphor); font-weight:normal; font-size:.72rem; letter-spacing:.25em; text-transform:uppercase; margin-bottom:2px}
   footer{border-top:1px solid var(--line); margin-top:44px; padding-top:18px; color:var(--muted); font-size:.85rem; text-align:center}
   footer .file{font-family:"Courier New", Courier, monospace; letter-spacing:.15em; color:var(--ink)}
   @media (prefers-reduced-motion: reduce){
@@ -313,6 +317,16 @@
       </div>
       <ul id="guest-list"></ul>
       <p class="empty" id="guest-empty">No notes yet. You would be the first lost visitor to sign.</p>
+    </section>
+
+    <section class="languages" aria-labelledby="languages-heading">
+      <h2 id="languages-heading">Lost in Three Languages</h2>
+      <p class="note-local">The same dead frequency, for listeners who tuned in from farther away.</p>
+      <ul>
+        <li><b lang="en">Hindi</b> <span lang="hi">यह आवृत्ति मौजूद नहीं है। डायल को 40.4 MHz पर घुमाएँ, और घर का रास्ता मिल जाएगा।</span></li>
+        <li><b lang="en">Spanish</b> <span lang="es">Esta frecuencia no existe. Gira el dial a 40.4 MHz y encontrarás el camino a casa.</span></li>
+        <li><b lang="en">French</b> <span lang="fr">Cette fréquence n'existe pas. Tournez le cadran sur 40,4 MHz pour retrouver le chemin de la maison.</span></li>
+      </ul>
     </section>
   </main>
 

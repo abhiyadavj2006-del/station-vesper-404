@@ -13,7 +13,7 @@
     --ink:#ff5c61;
     --phosphor:#9dff7a;
     --panel:#1d0f13;
-    --muted:#c9bda9;
+    --muted:#d8cfba;
     --line:#3a232a;
   }
   *{box-sizing:border-box}
@@ -54,6 +54,7 @@
     border-radius:6px; padding:7px 12px; cursor:pointer;
   }
   .sound[aria-pressed="true"]{border-color:var(--phosphor); color:var(--phosphor)}
+  .rec-hint{font-size:.62rem; letter-spacing:.12em; color:var(--muted); margin-left:6px}
   /* ---------- the miss ---------- */
   .miss{padding:34px 0 6px}
   .miss h1{font-size:clamp(1.7rem, 6.5vw, 2.4rem); line-height:1.2; margin:0 0 12px; font-weight:normal}
@@ -62,7 +63,7 @@
   .miss p code{
     font-family:"Courier New", Courier, monospace; color:var(--phosphor);
     background:var(--panel); padding:2px 7px; border-radius:4px;
-    word-break:break-all; font-size:.92em;
+    overflow-wrap:anywhere; font-size:.92em;
   }
   .escape{display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 4px}
   .escape a, .escape button{
@@ -224,7 +225,7 @@
     <span class="brand">Station <b>Vesper</b> &middot; 40.4</span>
     <span class="top-controls">
       <button class="rec" id="recBtn" type="button" aria-label="Recording indicator. Press three times for a secret.">
-        <span class="dot" aria-hidden="true"></span>REC
+        <span class="dot" aria-hidden="true"></span>REC <span class="rec-hint" aria-hidden="true">tap 3&times;</span>
       </button>
       <button class="sound" id="soundBtn" type="button" aria-pressed="false" aria-label="Toggle the receiver's static sound. Sound starts off.">
         SOUND: OFF
@@ -276,7 +277,7 @@
           <button type="button" id="upBtn">+ 0.1 MHz</button>
         </div>
         <p class="hint" id="dial-help">Tip: arrow keys <kbd>&larr;</kbd> <kbd>&rarr;</kbd> move the dial
-           by 0.1 MHz when it is focused. The needle drifts — go slowly.</p>
+           by 0.1 MHz when it is focused. The signal is narrow — go slowly.</p>
       </div>
 
       <div class="fragment" id="fragment" role="status">
@@ -330,20 +331,20 @@
   var rawPath = window.location.pathname || "/";
   var shownPath = rawPath;
   try { shownPath = decodeURIComponent(rawPath); } catch (e) { /* keep raw */ }
-  pathEl.textContent = shownPath;
+  pathEl.innerHTML = shownPath.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\//g, "/<wbr>");
 
   /* ---------- it knows the way back ---------- */
   var wayback = document.getElementById("wayback-text");
   var lower = shownPath.toLowerCase();
   var suggestion;
   if (lower.indexOf("broadcast") !== -1 || lower.indexOf("tonight") !== -1) {
-    suggestion = "That sounds like tonight's broadcast — it lives on the home page, where the receiver is tuned and waiting.";
+    suggestion = "Tonight's broadcast is on this very frequency — the receiver below is tuned and waiting. Sweep the dial to 40.4 MHz.";
   } else if (lower.indexOf("about") !== -1) {
     suggestion = "The story of the station is on the home page — scroll to “About the Station”.";
   } else if (lower.indexOf("archive") !== -1 || lower.indexOf("episode") !== -1 || lower.indexOf("show") !== -1) {
     suggestion = "The archive is kept on the home page — the schedule and the back-room records are all there.";
   } else if (lower.indexOf("contact") !== -1 || lower.indexOf("listen") !== -1 || lower.indexOf("live") !== -1) {
-    suggestion = "The live signal is on the home page — press the big “Tune In” button there.";
+    suggestion = "The live signal is this receiver — tune the dial below to 40.4 MHz.";
   } else if (lower.indexOf("home") !== -1 || lower.indexOf("index") !== -1) {
     suggestion = "You were looking for home — you are one click away. The green button above takes you there.";
   } else {
@@ -354,7 +355,7 @@
   /* ---------- back button (works with zero history) ---------- */
   document.getElementById("backBtn").addEventListener("click", function () {
     if (window.history.length > 1) { window.history.back(); }
-    else { window.location.assign("/"); }
+    else { window.location.assign("/station-vesper-404/"); }
   });
 
   /* ---------- the receiver ---------- */
@@ -375,9 +376,10 @@
     readout.textContent = freq.toFixed(1);
     var s = strengthFor(freq);
     meterFill.style.width = Math.round(s * 100) + "%";
-    signalWord.textContent = s >= 0.999 ? "LOCKED — 40.4" :
-                             s > 0.6 ? "CLEARING…" :
-                             s > 0.25 ? "FAINT SIGNAL" : "STATIC";
+    var d = Math.abs(freq - TARGET);
+    signalWord.textContent = freq === TARGET ? "LOCKED — 40.4" :
+                             d <= 0.2 ? "CLEARING…" :
+                             d <= 0.6 ? "FAINT SIGNAL" : "STATIC";
     if (freq === TARGET) {
       if (!locked) {
         locked = true;

@@ -54,7 +54,7 @@
     border-radius:6px; padding:7px 12px; cursor:pointer; min-height:44px;
   }
   .sound[aria-pressed="true"]{border-color:var(--phosphor); color:var(--phosphor)}
-  .rec-hint{font-size:.62rem; letter-spacing:.12em; color:var(--muted); margin-left:6px}
+  .rec-hint{font-size:.7rem; letter-spacing:.12em; color:var(--muted); margin-left:6px}
   /* ---------- the miss ---------- */
   .miss{padding:34px 0 6px}
   .miss h1{font-size:clamp(1.7rem, 6.5vw, 2.4rem); line-height:1.2; margin:0 0 12px; font-weight:normal}
@@ -135,6 +135,14 @@
     width:100%; accent-color:var(--phosphor); height:44px; margin:0; cursor:pointer;
     background:transparent;
   }
+  .tuner input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none; width:28px; height:28px; border-radius:50%;
+    background:var(--phosphor); border:2px solid #0a0507; cursor:pointer;
+  }
+  .tuner input[type="range"]::-moz-range-thumb{
+    width:28px; height:28px; border-radius:50%;
+    background:var(--phosphor); border:2px solid #0a0507; cursor:pointer;
+  }
   .tuner .ticks{
     display:flex; justify-content:space-between;
     font-family:"Courier New", Courier, monospace; font-size:.72rem; color:var(--muted);
@@ -146,7 +154,7 @@
     border-radius:6px; padding:9px 16px; cursor:pointer; flex:1; min-width:120px; min-height:44px;
   }
   .fine button:hover{border-color:var(--phosphor); color:var(--phosphor)}
-  .hint{font-size:.88rem; color:var(--muted); margin:12px 0 0}
+  .hint{font-size:.88rem; color:var(--muted); margin:12px 0 0; text-wrap:balance}
   .hint kbd{
     font-family:"Courier New", Courier, monospace; background:#0a0507;
     border:1px solid var(--line); border-radius:4px; padding:1px 7px; color:var(--lettering);
@@ -416,6 +424,7 @@
 
   dial.addEventListener("input", function () { render(parseFloat(dial.value)); });
   dial.addEventListener("change", function () { render(parseFloat(dial.value)); });
+  dial.addEventListener("pointerdown", function () { dial.focus(); });
   document.getElementById("downBtn").addEventListener("click", function () {
     setDial(parseFloat(dial.value) - 0.1);
   });

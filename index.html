@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station Vesper — 40.4 · The Night Frequency</title>
+<meta name="description" content="Station Vesper broadcasts through the night on 40.4 MHz. Tonight's broadcast, the schedule, and the story of the station.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2312090c'/%3E%3Ccircle cx='8' cy='8' r='5' fill='%239dff7a'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --cabinet:#12090c;
+    --lettering:#f1e6d6;
+    --ink:#ff5c61;
+    --phosphor:#9dff7a;
+    --panel:#1d0f13;
+    --muted:#c9bda9;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--cabinet);
+    color:var(--lettering);
+    font-family:Georgia, "Times New Roman", serif;
+    line-height:1.6;
+  }
+  a{color:var(--phosphor)}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--phosphor); outline-offset:3px}
+  .wrap{max-width:680px; margin:0 auto; padding:0 20px 64px}
+  header.masthead{padding:36px 0 8px; text-align:center}
+  .callsign{
+    font-family:"Courier New", Courier, monospace;
+    font-size:clamp(2.4rem, 9vw, 4rem);
+    letter-spacing:.14em; margin:0; line-height:1.05;
+  }
+  .freq{
+    font-family:"Courier New", Courier, monospace;
+    color:var(--phosphor); letter-spacing:.3em;
+    font-size:.95rem; margin:10px 0 0; text-transform:uppercase;
+  }
+  .tagline{color:var(--muted); font-style:italic; margin:6px 0 0}
+  .onair{
+    display:inline-block; margin-top:18px;
+    font-family:"Courier New", Courier, monospace;
+    font-size:.8rem; letter-spacing:.25em; color:var(--ink);
+    border:1px solid var(--ink); border-radius:999px; padding:6px 14px;
+  }
+  .onair .dot{
+    display:inline-block; width:9px; height:9px; border-radius:50%;
+    background:var(--ink); margin-right:8px; vertical-align:1px;
+    animation:blink 1.8s ease-in-out infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  nav{border-top:1px solid #3a232a; border-bottom:1px solid #3a232a; margin:26px 0 0}
+  nav ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:4px 26px; justify-content:center}
+  nav a{
+    font-family:"Courier New", Courier, monospace; font-size:.85rem;
+    letter-spacing:.18em; text-transform:uppercase; text-decoration:none;
+    color:var(--lettering); padding:12px 2px; display:inline-block;
+  }
+  nav a:hover{color:var(--phosphor)}
+  .hero{padding:44px 0 10px; text-align:center}
+  .hero h1{font-size:clamp(1.6rem, 6vw, 2.3rem); line-height:1.25; margin:0 0 14px; font-weight:normal}
+  .hero p{color:var(--muted); margin:0 auto 26px; max-width:52ch}
+  .tune-in{
+    display:inline-block;
+    font-family:"Courier New", Courier, monospace;
+    font-size:1.05rem; letter-spacing:.12em; text-transform:uppercase;
+    background:var(--ink); color:#1a0505; text-decoration:none;
+    padding:16px 30px; border-radius:6px; border:2px solid var(--ink);
+  }
+  .tune-in:hover{background:transparent; color:var(--ink)}
+  .tune-in small{display:block; font-size:.72rem; letter-spacing:.2em; margin-top:6px; color:#1a0505}
+  .tune-in:hover small{color:var(--ink)}
+  section{padding:34px 0 6px}
+  h2{
+    font-family:"Courier New", Courier, monospace; font-size:1rem;
+    letter-spacing:.28em; text-transform:uppercase; color:var(--phosphor);
+    border-bottom:1px solid #3a232a; padding-bottom:10px; margin:0 0 18px;
+  }
+  table{width:100%; border-collapse:collapse; font-size:.98rem}
+  td{padding:9px 4px; border-bottom:1px solid #2b1a1f; vertical-align:top}
+  td:first-child{font-family:"Courier New", Courier, monospace; color:var(--phosphor); white-space:nowrap; padding-right:16px}
+  .about p{margin:0 0 14px}
+  footer{border-top:1px solid #3a232a; margin-top:44px; padding-top:18px; color:var(--muted); font-size:.85rem; text-align:center}
+  footer .file{font-family:"Courier New", Courier, monospace; letter-spacing:.15em; color:var(--ink)}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .onair .dot{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="callsign">STATION VESPER</p>
+    <p class="freq">40.4 &middot; The Night Frequency</p>
+    <p class="tagline">Broadcasting from the edge of the dial, nightly, since 1962.</p>
+    <span class="onair"><span class="dot" aria-hidden="true"></span>ON AIR &middot; 22:00 &ndash; 04:00</span>
+  </header>
+
+  <nav aria-label="Station">
+    <ul>
+      <li><a href="#tonight">Tonight</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#about">About the Station</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero" id="tonight" aria-labelledby="tonight-heading">
+      <h1 id="tonight-heading">Tonight, the night operator<br>reads the town to sleep.</h1>
+      <p>One voice, one microphone, one frequency. Letters from listeners,
+         records from the back room, and the weather over the hills — live,
+         until the transmitter grows tired.</p>
+      <!-- The station's one broken link: tonight's broadcast lives on a
+           frequency that was never built. Following it reaches the receiver. -->
+      <a class="tune-in" href="/broadcast/tonight">Tonight&rsquo;s Broadcast — Tune In<small>Live from 22:00 &middot; 40.4 MHz</small></a>
+    </section>
+
+    <section id="schedule" aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading">Tonight&rsquo;s Schedule</h2>
+      <table>
+        <tr><td>22:00</td><td>Sign-on &amp; the shipping forecast for the hills</td></tr>
+        <tr><td>22:30</td><td>Letters from listeners, read aloud</td></tr>
+        <tr><td>23:15</td><td>The back-room records hour</td></tr>
+        <tr><td>00:30</td><td>Night operator&rsquo;s notebook — quiet talk</td></tr>
+        <tr><td>02:00</td><td>Requests, dedications &amp; the long song</td></tr>
+        <tr><td>03:45</td><td>Sign-off &amp; the last transmission</td></tr>
+      </table>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About the Station</h2>
+      <p>Station Vesper began as a two-room studio above the old post office,
+         and it has never moved. The transmitter is older than the town&rsquo;s
+         streetlights; the night operator, Mara, has kept the frequency for
+         longer than anyone can remember.</p>
+      <p>We broadcast only at night, because the night is when the town
+         finally listens. If the signal ever fades, tune the dial slowly —
+         the frequency is patient, and so is the night.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="file">FILE 04-A &middot; THE LAST TRANSMISSION</p>
+    <p>Station Vesper &middot; 40.4 MHz &middot; A fictional station, built for the 404 Hackathon.</p>
+  </footer>
+</div>
+</body>
+</html>

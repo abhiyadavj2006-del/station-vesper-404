@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — This frequency doesn't exist · Station Vesper</title>
+<meta name="description" content="You tuned to a frequency Station Vesper never broadcast on. Tune the receiver to 40.4 MHz to recover the last transmission — and find your way home.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2312090c'/%3E%3Ccircle cx='8' cy='8' r='5' fill='%239dff7a'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --cabinet:#12090c;
+    --lettering:#f1e6d6;
+    --ink:#ff5c61;
+    --phosphor:#9dff7a;
+    --panel:#1d0f13;
+    --muted:#c9bda9;
+    --line:#3a232a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--cabinet);
+    color:var(--lettering);
+    font-family:Georgia, "Times New Roman", serif;
+    line-height:1.6;
+  }
+  a{color:var(--phosphor)}
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:3px solid var(--phosphor); outline-offset:3px;
+  }
+  .wrap{max-width:680px; margin:0 auto; padding:0 20px 64px}
+  /* ---------- header ---------- */
+  header.top{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:20px 0 14px; border-bottom:1px solid var(--line); flex-wrap:wrap;
+  }
+  .brand{font-family:"Courier New", Courier, monospace; letter-spacing:.2em; font-size:.9rem; text-transform:uppercase}
+  .brand b{color:var(--phosphor); font-weight:normal}
+  .top-controls{display:flex; gap:10px; align-items:center}
+  .rec{
+    font-family:"Courier New", Courier, monospace; font-size:.78rem; letter-spacing:.18em;
+    background:none; border:1px solid var(--ink); color:var(--ink);
+    border-radius:999px; padding:7px 12px; cursor:pointer;
+  }
+  .rec .dot{
+    display:inline-block; width:9px; height:9px; border-radius:50%;
+    background:var(--ink); margin-right:7px; vertical-align:0;
+    animation:blink 1.6s ease-in-out infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+  .sound{
+    font-family:"Courier New", Courier, monospace; font-size:.78rem; letter-spacing:.12em;
+    background:var(--panel); border:1px solid var(--line); color:var(--lettering);
+    border-radius:6px; padding:7px 12px; cursor:pointer;
+  }
+  .sound[aria-pressed="true"]{border-color:var(--phosphor); color:var(--phosphor)}
+  /* ---------- the miss ---------- */
+  .miss{padding:34px 0 6px}
+  .miss h1{font-size:clamp(1.7rem, 6.5vw, 2.4rem); line-height:1.2; margin:0 0 12px; font-weight:normal}
+  .miss h1 .no{color:var(--ink)}
+  .miss p{margin:0 0 12px; max-width:56ch}
+  .miss p code{
+    font-family:"Courier New", Courier, monospace; color:var(--phosphor);
+    background:var(--panel); padding:2px 7px; border-radius:4px;
+    word-break:break-all; font-size:.92em;
+  }
+  .escape{display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 4px}
+  .escape a, .escape button{
+    font-family:"Courier New", Courier, monospace; font-size:.92rem; letter-spacing:.1em;
+    text-transform:uppercase; text-decoration:none; cursor:pointer;
+    padding:12px 20px; border-radius:6px;
+  }
+  .escape .home{background:var(--phosphor); color:#0d1503; border:2px solid var(--phosphor)}
+  .escape .back{background:transparent; color:var(--lettering); border:2px solid var(--line)}
+  .escape .back:hover{border-color:var(--lettering)}
+  .wayback{
+    margin:22px 0 0; padding:14px 16px; background:var(--panel);
+    border-left:3px solid var(--phosphor); border-radius:0 6px 6px 0;
+  }
+  .wayback h2{
+    font-family:"Courier New", Courier, monospace; font-size:.8rem;
+    letter-spacing:.25em; text-transform:uppercase; color:var(--phosphor); margin:0 0 6px;
+  }
+  .wayback p{margin:0; font-size:.98rem}
+  /* ---------- the receiver ---------- */
+  .receiver{
+    margin:34px 0 0; padding:22px 20px 24px; background:var(--panel);
+    border:1px solid var(--line); border-radius:10px; position:relative; overflow:hidden;
+  }
+  .receiver h2{
+    font-family:"Courier New", Courier, monospace; font-size:1rem;
+    letter-spacing:.28em; text-transform:uppercase; color:var(--phosphor); margin:0 0 4px;
+  }
+  .receiver .sub{color:var(--muted); font-size:.92rem; margin:0 0 18px}
+  .dial-face{
+    background:#0a0507; border:1px solid var(--line); border-radius:8px;
+    padding:18px 18px 14px; position:relative;
+  }
+  .readout{
+    font-family:"Courier New", Courier, monospace; text-align:center;
+    font-size:clamp(2rem, 8vw, 2.8rem); color:var(--phosphor); letter-spacing:.08em; line-height:1.1;
+  }
+  .readout small{font-size:.85rem; color:var(--muted); letter-spacing:.2em}
+  .meter{
+    height:8px; background:#2b1a1f; border-radius:99px; margin:14px 0 4px; overflow:hidden;
+  }
+  .meter i{display:block; height:100%; width:0%; background:var(--phosphor); border-radius:99px; transition:width .15s ease}
+  .meter-label{
+    font-family:"Courier New", Courier, monospace; font-size:.72rem;
+    letter-spacing:.22em; color:var(--muted); text-transform:uppercase;
+    display:flex; justify-content:space-between;
+  }
+  .static{
+    position:absolute; inset:0; pointer-events:none; opacity:.85;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(241,230,214,.05) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(157,255,122,.04) 0 1px, transparent 1px 4px);
+    animation:grain 0.9s steps(4) infinite;
+  }
+  @keyframes grain{
+    0%{transform:translate(0,0)} 25%{transform:translate(-2%,1%)}
+    50%{transform:translate(1%,-2%)} 75%{transform:translate(-1%,2%)} 100%{transform:translate(0,0)}
+  }
+  .receiver.locked .static{opacity:.06}
+  .receiver.locked .readout{color:var(--phosphor); text-shadow:0 0 18px rgba(157,255,122,.45)}
+  .tuner{margin-top:18px}
+  .tuner label{
+    font-family:"Courier New", Courier, monospace; font-size:.78rem;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--muted);
+    display:block; margin-bottom:8px;
+  }
+  .tuner input[type="range"]{
+    width:100%; accent-color:var(--phosphor); height:34px; margin:0; cursor:pointer;
+    background:transparent;
+  }
+  .tuner .ticks{
+    display:flex; justify-content:space-between;
+    font-family:"Courier New", Courier, monospace; font-size:.72rem; color:var(--muted);
+  }
+  .fine{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
+  .fine button{
+    font-family:"Courier New", Courier, monospace; font-size:.85rem; letter-spacing:.08em;
+    background:#0a0507; color:var(--lettering); border:1px solid var(--line);
+    border-radius:6px; padding:9px 16px; cursor:pointer; flex:1; min-width:120px;
+  }
+  .fine button:hover{border-color:var(--phosphor); color:var(--phosphor)}
+  .hint{font-size:.88rem; color:var(--muted); margin:12px 0 0}
+  .hint kbd{
+    font-family:"Courier New", Courier, monospace; background:#0a0507;
+    border:1px solid var(--line); border-radius:4px; padding:1px 7px; color:var(--lettering);
+  }
+  /* ---------- the fragment ---------- */
+  .fragment{
+    display:none; margin-top:20px; padding:18px; border:1px solid var(--phosphor);
+    border-radius:8px; background:#0d1503;
+  }
+  .receiver.locked .fragment{display:block}
+  .fragment h3{
+    font-family:"Courier New", Courier, monospace; font-size:.8rem;
+    letter-spacing:.25em; text-transform:uppercase; color:var(--phosphor); margin:0 0 10px;
+  }
+  .fragment blockquote{margin:0; font-style:italic; font-size:1.08rem}
+  .fragment blockquote footer{margin-top:10px; font-style:normal; font-size:.88rem; color:var(--muted)}
+  .fragment .home-cta{
+    display:inline-block; margin-top:16px; font-family:"Courier New", Courier, monospace;
+    font-size:.9rem; letter-spacing:.1em; text-transform:uppercase; text-decoration:none;
+    background:var(--phosphor); color:#0d1503; padding:11px 18px; border-radius:6px;
+  }
+  /* ---------- secret ---------- */
+  .secret{
+    display:none; margin-top:20px; padding:14px 16px;
+    border:1px dashed var(--ink); border-radius:8px;
+  }
+  .secret.show{display:block}
+  .secret h3{
+    font-family:"Courier New", Courier, monospace; font-size:.8rem;
+    letter-spacing:.25em; text-transform:uppercase; color:var(--ink); margin:0 0 6px;
+  }
+  .secret p{margin:0 0 8px}
+  .secret code{font-family:"Courier New", Courier, monospace; color:var(--phosphor); font-size:1.05rem; letter-spacing:.12em}
+  /* ---------- guestbook ---------- */
+  .guestbook{margin-top:34px; padding-top:6px}
+  .guestbook h2{
+    font-family:"Courier New", Courier, monospace; font-size:1rem;
+    letter-spacing:.28em; text-transform:uppercase; color:var(--phosphor);
+    border-bottom:1px solid var(--line); padding-bottom:10px; margin:0 0 8px;
+  }
+  .guestbook .note-local{font-size:.88rem; color:var(--muted); margin:0 0 14px}
+  .guestbook label{display:block; font-size:.95rem; margin-bottom:6px}
+  .guestbook textarea{
+    width:100%; min-height:74px; resize:vertical; padding:10px 12px;
+    background:#0a0507; color:var(--lettering); border:1px solid var(--line);
+    border-radius:6px; font-family:inherit; font-size:1rem; line-height:1.5;
+  }
+  .guestbook .row{display:flex; gap:10px; margin-top:10px; flex-wrap:wrap}
+  .guestbook button{
+    font-family:"Courier New", Courier, monospace; font-size:.88rem; letter-spacing:.1em;
+    text-transform:uppercase; background:var(--ink); color:#1a0505;
+    border:2px solid var(--ink); border-radius:6px; padding:10px 18px; cursor:pointer;
+  }
+  .guestbook button:hover{background:transparent; color:var(--ink)}
+  .guestbook ul{list-style:none; margin:18px 0 0; padding:0}
+  .guestbook li{
+    padding:12px 14px; background:var(--panel); border-left:3px solid var(--phosphor);
+    border-radius:0 6px 6px 0; margin-bottom:10px;
+  }
+  .guestbook li time{
+    display:block; font-family:"Courier New", Courier, monospace;
+    font-size:.72rem; letter-spacing:.18em; color:var(--muted); margin-bottom:4px;
+  }
+  .guestbook .empty{color:var(--muted); font-style:italic; margin:14px 0 0}
+  footer{border-top:1px solid var(--line); margin-top:44px; padding-top:18px; color:var(--muted); font-size:.85rem; text-align:center}
+  footer .file{font-family:"Courier New", Courier, monospace; letter-spacing:.15em; color:var(--ink)}
+  @media (prefers-reduced-motion: reduce){
+    .rec .dot{animation:none}
+    .static{animation:none}
+    .meter i{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="brand">Station <b>Vesper</b> &middot; 40.4</span>
+    <span class="top-controls">
+      <button class="rec" id="recBtn" type="button" aria-label="Recording indicator. Press three times for a secret.">
+        <span class="dot" aria-hidden="true"></span>REC
+      </button>
+      <button class="sound" id="soundBtn" type="button" aria-pressed="false" aria-label="Toggle the receiver's static sound. Sound starts off.">
+        SOUND: OFF
+      </button>
+    </span>
+  </header>
+
+  <main>
+    <section class="miss" aria-labelledby="miss-heading">
+      <h1 id="miss-heading">This frequency <span class="no">doesn&rsquo;t exist.</span></h1>
+      <p>You asked for <code id="missing-path">this page</code>. Station Vesper never
+         broadcast on that channel — the station went silent, and this part of
+         the dial is empty static. Nothing is broken on your end; the road
+         simply ends here.</p>
+      <p>But the receiver still works. Tune it, and the night may answer.</p>
+
+      <div class="escape">
+        <a class="home" href="/">Go home &mdash; Station Vesper</a>
+        <button class="back" id="backBtn" type="button">&larr; Back</button>
+      </div>
+
+      <div class="wayback" aria-live="polite">
+        <h2>It knows the way back</h2>
+        <p id="wayback-text">The surest route is the home page — the whole station is there.</p>
+      </div>
+    </section>
+
+    <section class="receiver" id="receiver" aria-labelledby="receiver-heading">
+      <div class="static" aria-hidden="true"></div>
+      <h2 id="receiver-heading">The Receiver</h2>
+      <p class="sub">Drag the dial, use the fine-tune buttons, or press the arrow keys.
+         Somewhere on this band, the last transmission is still playing.</p>
+
+      <div class="dial-face">
+        <p class="readout" aria-live="polite"><span id="freq-readout">40.0</span> <small>MHz</small></p>
+        <div class="meter" aria-hidden="true"><i id="meter-fill"></i></div>
+        <p class="meter-label"><span>Signal</span><span id="signal-word">STATIC</span></p>
+      </div>
+
+      <div class="tuner">
+        <label for="dial">Tuning dial — 39.5 to 41.5 MHz</label>
+        <input type="range" id="dial" min="39.5" max="41.5" step="0.1" value="40.0"
+               aria-describedby="dial-help">
+        <div class="ticks" aria-hidden="true">
+          <span>39.5</span><span>40.0</span><span>40.4</span><span>41.0</span><span>41.5</span>
+        </div>
+        <div class="fine">
+          <button type="button" id="downBtn">&minus; 0.1 MHz</button>
+          <button type="button" id="upBtn">+ 0.1 MHz</button>
+        </div>
+        <p class="hint" id="dial-help">Tip: arrow keys <kbd>&larr;</kbd> <kbd>&rarr;</kbd> move the dial
+           by 0.1 MHz when it is focused. The needle drifts — go slowly.</p>
+      </div>
+
+      <div class="fragment" id="fragment" role="status">
+        <h3>Last transmission &middot; 23:58 &middot; The final night</h3>
+        <blockquote>
+          &ldquo;&hellip;if anyone is still tuned in — this is Mara, the night operator.
+          The transmitter is tired and the night is long, but the frequency is
+          still alive. The way home is the one you came from: press HOME, and
+          the signal finds you again. Thank you for listening. Vesper, signing
+          off.&rdquo;
+          <footer>— Mara, night operator, Station Vesper</footer>
+        </blockquote>
+        <a class="home-cta" href="/">Take me home</a>
+      </div>
+
+      <div class="secret" id="secret">
+        <h3>A note in the margin</h3>
+        <p>The night operator left this in the logbook, in dots and dashes:</p>
+        <p><code>... --- ...</code> &nbsp;—&nbsp; <span id="morse-meaning">SOS. &ldquo;The dial sticks at 40.4 when the night is listening.&rdquo; — M.</span></p>
+        <p>Some nights, the station is still listening back.</p>
+      </div>
+    </section>
+
+    <section class="guestbook" aria-labelledby="guestbook-heading">
+      <h2 id="guestbook-heading">Guestbook of the Lost</h2>
+      <p class="note-local">Leave a short note for the next lost visitor. Notes are stored
+         only in your own browser — nobody else can see them, and the station
+         keeps no copy.</p>
+      <label for="guest-note">Your note (140 characters or fewer)</label>
+      <textarea id="guest-note" maxlength="140" placeholder="e.g. Tuned in from a dead link at midnight — the static was worth it."></textarea>
+      <div class="row">
+        <button type="button" id="guest-add">Leave a note</button>
+      </div>
+      <ul id="guest-list"></ul>
+      <p class="empty" id="guest-empty">No notes yet. You would be the first lost visitor to sign.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="file">FILE 04-A &middot; THE LAST TRANSMISSION</p>
+    <p>Station Vesper &middot; 40.4 MHz &middot; The REC light has been blinking since the last broadcast.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- the missing path ---------- */
+  var pathEl = document.getElementById("missing-path");
+  var rawPath = window.location.pathname || "/";
+  var shownPath = rawPath;
+  try { shownPath = decodeURIComponent(rawPath); } catch (e) { /* keep raw */ }
+  pathEl.textContent = shownPath;
+
+  /* ---------- it knows the way back ---------- */
+  var wayback = document.getElementById("wayback-text");
+  var lower = shownPath.toLowerCase();
+  var suggestion;
+  if (lower.indexOf("broadcast") !== -1 || lower.indexOf("tonight") !== -1) {
+    suggestion = "That sounds like tonight's broadcast — it lives on the home page, where the receiver is tuned and waiting.";
+  } else if (lower.indexOf("about") !== -1) {
+    suggestion = "The story of the station is on the home page — scroll to “About the Station”.";
+  } else if (lower.indexOf("archive") !== -1 || lower.indexOf("episode") !== -1 || lower.indexOf("show") !== -1) {
+    suggestion = "The archive is kept on the home page — the schedule and the back-room records are all there.";
+  } else if (lower.indexOf("contact") !== -1 || lower.indexOf("listen") !== -1 || lower.indexOf("live") !== -1) {
+    suggestion = "The live signal is on the home page — press the big “Tune In” button there.";
+  } else if (lower.indexOf("home") !== -1 || lower.indexOf("index") !== -1) {
+    suggestion = "You were looking for home — you are one click away. The green button above takes you there.";
+  } else {
+    suggestion = "The surest route is the home page — the whole station is there.";
+  }
+  wayback.textContent = suggestion;
+
+  /* ---------- back button (works with zero history) ---------- */
+  document.getElementById("backBtn").addEventListener("click", function () {
+    if (window.history.length > 1) { window.history.back(); }
+    else { window.location.assign("/"); }
+  });
+
+  /* ---------- the receiver ---------- */
+  var TARGET = 40.4;
+  var receiver = document.getElementById("receiver");
+  var dial = document.getElementById("dial");
+  var readout = document.getElementById("freq-readout");
+  var meterFill = document.getElementById("meter-fill");
+  var signalWord = document.getElementById("signal-word");
+  var locked = false;
+
+  function strengthFor(freq) {
+    var d = Math.abs(freq - TARGET);
+    return Math.max(0, 1 - d / 1.0);
+  }
+
+  function render(freq) {
+    readout.textContent = freq.toFixed(1);
+    var s = strengthFor(freq);
+    meterFill.style.width = Math.round(s * 100) + "%";
+    signalWord.textContent = s >= 0.999 ? "LOCKED — 40.4" :
+                             s > 0.6 ? "CLEARING…" :
+                             s > 0.25 ? "FAINT SIGNAL" : "STATIC";
+    if (freq === TARGET) {
+      if (!locked) {
+        locked = true;
+        receiver.classList.add("locked");
+        setHumLevel(0.012);
+      }
+    } else if (locked) {
+      locked = false;
+      receiver.classList.remove("locked");
+      setHumLevel(audioOn ? 0.05 : 0);
+    }
+  }
+
+  function setDial(freq) {
+    freq = Math.round(freq * 10) / 10;
+    freq = Math.min(41.5, Math.max(39.5, freq));
+    dial.value = freq.toFixed(1);
+    render(freq);
+  }
+
+  dial.addEventListener("input", function () { render(parseFloat(dial.value)); });
+  dial.addEventListener("change", function () { render(parseFloat(dial.value)); });
+  document.getElementById("downBtn").addEventListener("click", function () {
+    setDial(parseFloat(dial.value) - 0.1);
+  });
+  document.getElementById("upBtn").addEventListener("click", function () {
+    setDial(parseFloat(dial.value) + 0.1);
+  });
+  render(parseFloat(dial.value));
+
+  /* ---------- sound: starts silent, toggle only ---------- */
+  var soundBtn = document.getElementById("soundBtn");
+  var audioCtx = null, humGain = null, audioOn = false;
+
+  function buildHum() {
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var len = ctx.sampleRate * 2;
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) { data[i] = Math.random() * 2 - 1; }
+    var src = ctx.createBufferSource();
+    src.buffer = buf; src.loop = true;
+    var filter = ctx.createBiquadFilter();
+    filter.type = "lowpass"; filter.frequency.value = 700;
+    var gain = ctx.createGain();
+    gain.gain.value = 0;
+    src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+    src.start();
+    return { ctx: ctx, gain: gain };
+  }
+
+  function setHumLevel(level) {
+    if (humGain && audioCtx) {
+      try { humGain.gain.setTargetAtTime(level, audioCtx.currentTime, 0.2); } catch (e) { /* ignore */ }
+    }
+  }
+
+  soundBtn.addEventListener("click", function () {
+    if (!audioOn) {
+      try {
+        if (!audioCtx) {
+          var built = buildHum();
+          audioCtx = built.ctx; humGain = built.gain;
+        }
+        if (audioCtx.state === "suspended") { audioCtx.resume(); }
+        audioOn = true;
+        setHumLevel(locked ? 0.012 : 0.05);
+        soundBtn.textContent = "SOUND: ON";
+        soundBtn.setAttribute("aria-pressed", "true");
+      } catch (e) {
+        soundBtn.textContent = "SOUND: UNAVAILABLE";
+        soundBtn.disabled = true;
+      }
+    } else {
+      audioOn = false;
+      setHumLevel(0);
+      soundBtn.textContent = "SOUND: OFF";
+      soundBtn.setAttribute("aria-pressed", "false");
+    }
+  });
+
+  /* ---------- secret: press REC three times ---------- */
+  var recBtn = document.getElementById("recBtn");
+  var secret = document.getElementById("secret");
+  var recCount = 0, secretShown = false;
+  recBtn.addEventListener("click", function () {
+    if (secretShown) { return; }
+    recCount += 1;
+    if (recCount >= 3) {
+      secretShown = true;
+      secret.classList.add("show");
+      recBtn.setAttribute("aria-label", "Recording indicator. The secret note is revealed below the receiver.");
+    }
+  });
+
+  /* ---------- guestbook of the lost (localStorage only) ---------- */
+  var KEY = "vesper-guestbook-v1";
+  var listEl = document.getElementById("guest-list");
+  var emptyEl = document.getElementById("guest-empty");
+  var noteEl = document.getElementById("guest-note");
+
+  function loadNotes() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) { return []; }
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) { return []; }
+  }
+  function saveNotes(notes) {
+    try { window.localStorage.setItem(KEY, JSON.stringify(notes)); } catch (e) { /* storage unavailable: notes just won't persist */ }
+  }
+  function renderNotes() {
+    var notes = loadNotes();
+    listEl.innerHTML = "";
+    emptyEl.style.display = notes.length ? "none" : "";
+    notes.slice().reverse().forEach(function (n) {
+      var li = document.createElement("li");
+      var time = document.createElement("time");
+      time.textContent = n.when || "A lost visitor";
+      var text = document.createElement("span");
+      text.textContent = n.text;
+      li.appendChild(time);
+      li.appendChild(text);
+      listEl.appendChild(li);
+    });
+  }
+  document.getElementById("guest-add").addEventListener("click", function () {
+    var text = noteEl.value.trim();
+    if (!text) { noteEl.focus(); return; }
+    var notes = loadNotes();
+    notes.push({ text: text, when: new Date().toLocaleString() });
+    saveNotes(notes);
+    noteEl.value = "";
+    renderNotes();
+  });
+  renderNotes();
+})();
+</script>
+</body>
+</html>

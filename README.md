@@ -28,8 +28,15 @@ font stacks. Nothing can 404 except the links we mean to break.
 - `404.html` — the custom 404 experience. Shows the missing path in plain
   language, always-visible Home + Back escape, the tuning receiver, the
   "it knows the way back" suggestion, the REC-dot secret, the guestbook,
-  and the optional sound (starts silent, visible mute toggle).
-- `story.txt` — the short project story (max 150 words), as submitted.
+  and the optional sound (starts silent, visible mute toggle). The Back
+  button only uses history when the visitor actually came from this site;
+  in a fresh tab with no history it goes home instead.
+- `sw.js` — service worker. Caches the real files (home, 404 page,
+  favicon) so the 404 still answers when the network is gone. Navigation
+  requests always go to the network first, so a missing route still gets
+  its real HTTP 404 when online; only a failed network falls back to the
+  cached 404 page, served with status 404.
+- `story.txt` — the short project story (147 words), as submitted.
 - `README.md` — this file.
 
 ## Run locally
@@ -79,6 +86,9 @@ curl -I https://<user>.github.io/<repo>/archive/episodes/1962  # expect HTTP 404
 Also open the pages at 360px and 1440px wide, tune the dial to 40.4 MHz
 with mouse and with arrow keys, press the REC dot three times, toggle the
 sound, and leave a guestbook note. The browser console must stay clean.
+Open a broken link in a fresh tab and press Back — it must land on the
+home page, not leave the site. Load the home page once, then go offline
+and open a broken link — the cached 404 page must still answer.
 
 ## The interaction
 
@@ -98,6 +108,10 @@ sound, and leave a guestbook note. The browser console must stay clean.
   are stored only in your own browser (localStorage) and labelled as such.
 - **Lost in three languages:** the dead-frequency message in Hindi, Spanish
   and French, for listeners who tuned in from farther away.
+- **Works offline:** once visited, the service worker caches the station, so
+  the 404 page still answers — with a real 404 status — when the network is
+  gone. Online behaviour is untouched: navigation always tries the network
+  first.
 - **Accessibility:** keyboard-only navigation works, the dial is a native
   range input with a label, the readout is announced via `aria-live`, and
   `prefers-reduced-motion` disables the drift, blinking and static animation.

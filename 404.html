@@ -341,6 +341,7 @@
   <footer>
     <p class="file">FILE 04-A &middot; THE LAST TRANSMISSION</p>
     <p>Station Vesper &middot; 40.4 MHz &middot; The REC light has been blinking since the last broadcast.</p>
+    <p>Once you have visited, the receiver is cached in your browser — if the network is gone, this page still answers, offline.</p>
   </footer>
 </div>
 
@@ -374,9 +375,16 @@
   }
   wayback.textContent = suggestion;
 
-  /* ---------- back button (works with zero history) ---------- */
+  /* ---------- back button (works with zero history) ----------
+     A fresh tab's history already holds the new-tab page, so
+     history.length > 1 is true even with no real page to go back to.
+     Only go back when the visitor actually came from this same site;
+     otherwise take them home. */
   document.getElementById("backBtn").addEventListener("click", function () {
-    if (window.history.length > 1) { window.history.back(); }
+    var ref = document.referrer || "";
+    var sameSite = false;
+    try { sameSite = !!ref && new URL(ref).origin === window.location.origin; } catch (e) { sameSite = false; }
+    if (sameSite) { window.history.back(); }
     else { window.location.assign("/station-vesper-404/"); }
   });
 
@@ -498,8 +506,7 @@
     }
   });
 
-  /* ---------- guestbook of the lost (localStorage only) ---------- */
-  var KEY = "vesper-guestbook-v1";
+  /* ---------- guestbook of the lost (localStorage only) ---------- */  var KEY = "vesper-guestbook-v1";
   var listEl = document.getElementById("guest-list");
   var emptyEl = document.getElementById("guest-empty");
   var noteEl = document.getElementById("guest-note");
@@ -541,6 +548,13 @@
   });
   renderNotes();
 })();
+</script>
+<script>
+/* Offline: cache the receiver so this 404 still answers with no network.
+   Registration is a bonus, never a requirement — if it fails, nothing changes. */
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/station-vesper-404/sw.js").catch(function () {});
+}
 </script>
 </body>
 </html>

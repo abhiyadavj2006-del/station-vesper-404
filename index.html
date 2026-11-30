@@ -145,7 +145,15 @@
   <footer>
     <p class="file">FILE 04-A &middot; THE LAST TRANSMISSION</p>
     <p>Station Vesper &middot; 40.4 MHz &middot; A fictional station, built for the 404 Hackathon.</p>
+    <p>Once you have visited, the station is cached in your browser and still answers when the network is gone.</p>
   </footer>
 </div>
+<script>
+/* Offline: cache the station so it still answers with no network.
+   Registration is a bonus, never a requirement — if it fails, nothing changes. */
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/station-vesper-404/sw.js").catch(function () {});
+}
+</script>
 </body>
 </html>
